@@ -7,6 +7,7 @@
 
 namespace Pikari\Tests\GutenbergQueryFilter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Brain\Monkey\Filters;
 use Brain\Monkey\Functions;
 use Pikari\GutenbergQueryFilter\Query\SortOptions;
@@ -66,10 +67,9 @@ class SortOptionsTest extends TestCase {
     }
 
     /**
-     * @dataProvider provide_invalid_options
-     *
      * @param array $option Option a filter added.
      */
+    #[DataProvider( 'provide_invalid_options' )]
     public function test_invalid_options_are_dropped( array $option ): void {
         Filters\expectApplied( 'pikari_gutenberg_query_filter_sort_options' )->andReturnUsing(
             function ( array $options ) use ( $option ) {

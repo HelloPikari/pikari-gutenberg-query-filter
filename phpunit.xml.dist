@@ -5,10 +5,9 @@
 -->
 <phpunit
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
+	xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.4/phpunit.xsd"
 	bootstrap="tests/php/bootstrap.php"
 	colors="true"
-	verbose="true"
 	beStrictAboutTestsThatDoNotTestAnything="true"
 	failOnRisky="true"
 	failOnWarning="true"
@@ -19,11 +18,11 @@
 		</testsuite>
 	</testsuites>
 
-	<coverage>
+	<source>
 		<include>
 			<directory suffix=".php">includes</directory>
 		</include>
-	</coverage>
+	</source>
 
 	<php>
 		<const name="ABSPATH" value="/tmp/wordpress/"/>

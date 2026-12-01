@@ -7,6 +7,7 @@
 
 namespace Pikari\Tests\GutenbergQueryFilter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Mockery;
 use Pikari\Tests\TestCase;
 use Pikari\GutenbergQueryFilter\Integrations\BlockFilters;
@@ -613,10 +614,9 @@ class BlockFiltersTest extends TestCase {
     /**
      * Core versions block stylesheets with block.json's version, so it must follow releases.
      *
-     * @dataProvider provide_plugin_block_names
-     *
      * @param string $block_name Plugin block name.
      */
+    #[DataProvider( 'provide_plugin_block_names' )]
     public function test_set_plugin_block_version_uses_plugin_version( string $block_name ): void {
         if ( ! defined( 'PIKARI_GUTENBERG_QUERY_FILTER_VERSION' ) ) {
             define( 'PIKARI_GUTENBERG_QUERY_FILTER_VERSION', '9.8.7' );
@@ -665,10 +665,9 @@ class BlockFiltersTest extends TestCase {
      * Blocks after a router region must get the same unique IDs whatever the
      * region rendered, or their classes stop matching the navigated page's CSS.
      *
-     * @dataProvider provide_ids_used_inside_query
-     *
      * @param int $ids_used_inside_query IDs consumed by the query's inner blocks.
      */
+    #[DataProvider( 'provide_ids_used_inside_query' )]
     public function test_ids_after_query_do_not_depend_on_its_results( int $ids_used_inside_query ): void {
         $this->stub_unique_id_counters();
         $filters = new BlockFilters();
