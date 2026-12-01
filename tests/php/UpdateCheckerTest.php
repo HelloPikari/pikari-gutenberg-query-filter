@@ -60,9 +60,9 @@ class UpdateCheckerTest extends TestCase {
     }
 
     /**
-     * The VCS API lives under a minor-version namespace (v5p7 today, v5p6 before),
-     * and only PucFactory is aliased to v5. An earlier draft of this wiring named
-     * \YahnisElsts\PluginUpdateChecker\v5\Vcs\Api directly; that class does not
+     * The VCS API lives under a minor-version namespace (v6p0 today, v5p7 before),
+     * and only PucFactory is aliased to v6. An earlier draft of this wiring named
+     * \YahnisElsts\PluginUpdateChecker\v6\Vcs\Api directly; that class does not
      * exist, and referencing a constant on an undefined class is a fatal Error in
      * PHP 8 — on every request, for every visitor.
      */
@@ -70,7 +70,7 @@ class UpdateCheckerTest extends TestCase {
         $source = $this->get_plugin_source();
 
         $this->assertStringNotContainsString(
-            'v5\\Vcs\\Api',
+            'v6\\Vcs\\Api',
             $source,
             'Do not hardcode the VCS API class: PUC namespaces it by minor version, '
             . 'so this fatals on the next point release. Read the constant off the '
@@ -80,6 +80,24 @@ class UpdateCheckerTest extends TestCase {
             'get_class(',
             $source,
             'REQUIRE_RELEASE_ASSETS should be read off the concrete VCS API instance.'
+        );
+    }
+
+    /**
+     * PUC moves PucFactory to a new namespace with every major version (v5 to v6
+     * in 6.0). Naming one the installed package doesn't ship is a fatal Error on
+     * every request, and it disables the channel that would deliver the fix. The
+     * other tests only read the source, so this one resolves the class for real.
+     */
+    public function test_referenced_factory_class_exists_in_the_installed_package(): void {
+        $this->assertSame(
+            1,
+            preg_match( '/(\\\\YahnisElsts\\\\PluginUpdateChecker\\\\\w+\\\\PucFactory)::/', $this->get_plugin_source(), $matches ),
+            'Could not find the PucFactory reference in the main plugin file.'
+        );
+        $this->assertTrue(
+            class_exists( $matches[1] ),
+            $matches[1] . ' does not exist in the installed plugin-update-checker.'
         );
     }
 }
