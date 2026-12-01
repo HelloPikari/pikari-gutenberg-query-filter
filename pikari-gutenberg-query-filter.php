@@ -72,7 +72,7 @@ spl_autoload_register(
 if ( file_exists( PIKARI_GUTENBERG_QUERY_FILTER_DIR . 'vendor/autoload.php' ) ) {
     require_once PIKARI_GUTENBERG_QUERY_FILTER_DIR . 'vendor/autoload.php';
 
-    $pikari_gutenberg_query_filter_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+    $pikari_gutenberg_query_filter_update_checker = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
         'https://github.com/HelloPikari/pikari-gutenberg-query-filter/',
         __FILE__,
         'pikari-gutenberg-query-filter'
@@ -81,8 +81,8 @@ if ( file_exists( PIKARI_GUTENBERG_QUERY_FILTER_DIR . 'vendor/autoload.php' ) ) 
     $pikari_gutenberg_query_filter_vcs_api = $pikari_gutenberg_query_filter_update_checker->getVcsApi();
     $pikari_gutenberg_query_filter_vcs_api->enableReleaseAssets(
         '/pikari-gutenberg-query-filter.*\.zip/',
-        // PUC's VCS classes live under a MINOR-version namespace — v5p7 today,
-        // v5p6 before — and only PucFactory is aliased to v5. Hardcoding the
+        // PUC's VCS classes live under a MINOR-version namespace — v6p0 today,
+        // v5p7 before — and only PucFactory is aliased to v6. Hardcoding the
         // class would fatal on the next point release, so the constant is read
         // off the concrete instance. REQUIRE_RELEASE_ASSETS is mandatory: the
         // default PREFER_RELEASE_ASSETS falls back to GitHub's generated source
