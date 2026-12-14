@@ -49,7 +49,7 @@
 		"@wordpress/scripts": "^36.1.0",
 		"globals": "^17.15.0",
 		"husky": "latest",
-		"jsdom": "^31.0.1",
+		"jsdom": "^31.2.0",
 		"lint-staged": "latest",
 		"vite": "^8.4.2",
 		"vitest": "^5.1.2"
