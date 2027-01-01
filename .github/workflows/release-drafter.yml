@@ -41,7 +41,7 @@ jobs:
 
       - name: Draft Release
         id: draft
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
         env:
@@ -167,7 +167,7 @@ jobs:
 
     steps:
       - name: Apply labels
-        uses: release-drafter/release-drafter/autolabeler@v7
+        uses: release-drafter/release-drafter/autolabeler@v8
         with:
           config-name: release-drafter.yml
         env:
